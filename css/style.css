@@ -564,6 +564,13 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   box-shadow: 0 0 0 3px rgba(196, 86, 110, .25);
 }
 .form__field:user-invalid { border-color: #C0392B; }
+.form__field[type="date"] {                   /* iOS Safari дає полю дати власну мінімальну ширину */
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  text-align: left;
+}
+.form__field::-webkit-date-and-time-value { text-align: left; }
 .form__options { display: flex; gap: var(--sp-3); }
 .form__option { display: flex; align-items: center; gap: var(--sp-1); min-height: 44px; font-size: 16px; cursor: pointer; }
 .form__option input { width: 20px; height: 20px; accent-color: var(--rose); }
