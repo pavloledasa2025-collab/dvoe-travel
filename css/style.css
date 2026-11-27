@@ -2,6 +2,7 @@
 *, *::before, *::after {
   box-sizing: border-box;
 }
+html { scroll-behavior: smooth; }            /* плавна прокрутка до якорів меню */
 body {
   margin: 0;
   font-family: var(--font-text);
@@ -90,6 +91,8 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   line-height: 1;
   text-align: center;
   cursor: pointer;
+  transition: background-color .2s ease, color .2s ease,
+              border-color .2s ease, transform .2s ease;
 }
 .btn--primary { background: var(--rose); color: var(--cream); }
 .btn--primary:hover { background: var(--rose-dark); }
@@ -100,6 +103,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 /* Спільні стани для всіх варіантів */
 .btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
 .btn--outline:focus-visible { outline-color: var(--cream); }
+.btn:hover  { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
 
 /* ---------- 6. Шапка ---------- */
@@ -122,6 +126,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 .menu__link {
   font-size: 15px;
   font-weight: 600;
+  transition: color .15s ease;
 }
 .menu__link:hover { color: var(--rose); }
 .menu__link:focus-visible,
@@ -165,6 +170,16 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 .hero__text { max-width: 560px; }
 .hero__buttons { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
 
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero__content > .label   { animation: fade-up .5s ease-out both; }
+.hero__title              { animation: fade-up .5s ease-out .1s both; }
+.hero__text               { animation: fade-up .5s ease-out .2s both; }
+.hero__buttons            { animation: fade-up .5s ease-out .3s both; }
+.stats                    { animation: fade-up .5s ease-out .4s both; }
+
 .stats {
   display: flex;
   flex-wrap: wrap;
@@ -203,13 +218,17 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   background: var(--white);
   border: 1px solid var(--cream-dark);
   border-radius: var(--r-md);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .card:hover { box-shadow: var(--shadow); border-color: var(--rose); }
+.card:hover { transform: translateY(-4px); }
 .card__photo { overflow: hidden; }            /* обрізає збільшене фото */
 .card__img {
   width: 100%;
   object-fit: cover;
+  transition: transform .3s ease;
 }
+.card:hover .card__img { transform: scale(1.06); }
 .card__body {
   flex: 1;
   display: flex;
@@ -319,6 +338,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   background: var(--white);
   border: 2px solid var(--white);
   border-radius: var(--r-md);
+  transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
 }
 .plan:hover { background: var(--cream-dark); border-color: var(--rose); }   /* фон змінюється */
 .plan--popular {
@@ -328,6 +348,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 }
 .plan--popular { box-shadow: var(--shadow); }
 .plan--popular:hover { background: #4A3029; }
+.plan--popular:hover { transform: translateY(-6px) scale(1.02); }
 .plan__badge {
   align-self: flex-start;
   padding: var(--sp-1) var(--sp-2);
@@ -484,6 +505,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   border-right: 2px solid var(--rose);
   border-bottom: 2px solid var(--rose);
   transform: rotate(45deg);
+  transition: transform .25s ease;
 }
 .faq__item[open] .faq__question::after { transform: rotate(-135deg); }
 .faq__question:hover { color: var(--rose); }
@@ -533,6 +555,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   background: var(--white);
   border: 1px solid rgba(59, 38, 33, .4);
   border-radius: 8px;
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
 .form__field--area { resize: vertical; }
 .form__field:focus {                          /* фокус замінено, а не прибрано */
@@ -579,9 +602,11 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   height: 48px;
   border: 1px solid rgba(244, 234, 223, .3);
   border-radius: 50%;
+  transition: background-color .2s ease, transform .2s ease;
 }
 .footer__social a:hover { background: rgba(244, 234, 223, .12); }
 .footer__social a:focus-visible { outline: 3px solid var(--cream); }
+.footer__social a:hover { transform: translateY(-2px); }
 .footer__copy {
   margin-top: var(--sp-5);
   padding-top: var(--sp-3);
@@ -731,4 +756,16 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   .form__options { flex-direction: column; gap: 0; }
   .schedule-table th, .schedule-table td { padding: var(--sp-2); }
   .footer__inner { gap: var(--sp-4); }
+}
+
+/* ---------- Людина вимкнула анімації в системі — поважаємо це ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
