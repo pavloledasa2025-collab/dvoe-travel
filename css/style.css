@@ -135,6 +135,19 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   background-color: var(--espresso);
   color: var(--cream);
 }
+.hero {
+  background-image: url("../img/hero-couple-sunset.jpg");
+  background-size: cover;                     /* заповнити блок, обрізавши зайве */
+  background-position: center 60%;
+  background-repeat: no-repeat;
+}
+.hero::before {                               /* затемнення поверх фото */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(46, 29, 25, .85) 0%, rgba(46, 29, 25, .45) 100%);
+}
+.hero .container { position: relative; z-index: 1; }
 .hero__content { max-width: 680px; }
 .hero__text { max-width: 560px; }
 .hero__buttons { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
@@ -178,6 +191,11 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   border: 1px solid var(--cream-dark);
   border-radius: var(--r-md);
 }
+.card__photo { overflow: hidden; }            /* обрізає збільшене фото */
+.card__img {
+  width: 100%;
+  object-fit: cover;
+}
 .card__body {
   flex: 1;
   display: flex;
@@ -212,10 +230,22 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 /* ---------- 10. Чому ми ---------- */
 .why { padding: var(--section) 0; background: var(--white); }
 .why__inner { display: flex; align-items: center; gap: var(--sp-6); }
+.why__photo { flex: 1 1 440px; }
+.why__img { width: 100%; border-radius: var(--r-md); object-fit: cover; }
 .why__content { flex: 1 1 560px; }
 .why__text { margin-bottom: var(--sp-5); opacity: .85; }
 .features { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-3); }
 .feature { flex: 1 1 220px; }
+.feature__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--sp-2);
+  background: var(--cream);
+  border-radius: 50%;
+}
 .feature__title { font-size: 20px; }
 .feature__text { margin: 0; font-size: 15px; opacity: .85; }
 
@@ -227,6 +257,21 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   padding: 160px 0;
   background: var(--espresso);
   color: var(--cream);
+}
+.moments__video {                             /* відео на задньому плані */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.moments::before {                            /* затемнення поверх відео */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(46, 29, 25, .6);
+  z-index: -1;
 }
 .moments__inner {
   display: flex;
@@ -433,12 +478,28 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 .footer__links { display: flex; flex-direction: column; gap: var(--sp-1); font-size: 15px; }
 .footer__links a:hover { color: var(--rose); }
 .footer__social { display: flex; gap: var(--sp-1); }
+.footer__social a {                           /* площа натискання 48px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(244, 234, 223, .3);
+  border-radius: 50%;
+}
+.footer__social a:hover { background: rgba(244, 234, 223, .12); }
 .footer__copy {
   margin-top: var(--sp-5);
   padding-top: var(--sp-3);
   border-top: 1px solid rgba(244, 234, 223, .15);
   font-size: 13px;
   opacity: .6;
+}
+
+/* ---------- Повага до налаштувань: рух вимкнено — показуємо постер ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .moments__video { display: none; }
+  .moments { background: var(--espresso) url("../img/video-poster.jpg") center / cover no-repeat; }
 }
 
 /* =========================================================
@@ -535,6 +596,8 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   .reviews__list { flex-direction: column; }
   .plan, .review { flex: 0 0 auto; }
   .why__inner { flex-direction: column; align-items: stretch; }
+  .why__photo { flex: 0 0 auto; }
+  .why__img { height: 420px; object-position: center 80%; }   /* у кадрі лишається пара */
   .why__content { flex: 1 1 auto; }
   .faq__inner { gap: var(--sp-3); }
   .contacts__inner { flex-direction: column; gap: var(--sp-5); }

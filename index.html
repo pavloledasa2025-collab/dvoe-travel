@@ -63,6 +63,9 @@
         </div>
         <div class="cards">
           <article class="card">
+            <div class="card__photo">
+              <img class="card__img" src="img/paris-couple-eiffel.jpg" alt="Закохана пара обіймається на тлі Ейфелевої вежі в Парижі" width="760" height="500" loading="lazy" decoding="async">
+            </div>
             <div class="card__body">
               <p class="card__meta">5 днів · квітень–жовтень</p>
               <h3 class="card__title">Париж</h3>
@@ -75,6 +78,9 @@
             </div>
           </article>
           <article class="card">
+            <div class="card__photo">
+              <img class="card__img" src="img/venice-gondola.jpg" alt="Міст Ріальто та гондола на Гранд-каналі у Венеції" width="760" height="500" loading="lazy" decoding="async">
+            </div>
             <div class="card__body">
               <p class="card__meta">4 дні · травень–вересень</p>
               <h3 class="card__title">Венеція</h3>
@@ -87,6 +93,9 @@
             </div>
           </article>
           <article class="card">
+            <div class="card__photo">
+              <img class="card__img" src="img/prague-charles-bridge.jpg" alt="Карлів міст і вежі Старого міста в Празі" width="760" height="500" loading="lazy" decoding="async">
+            </div>
             <div class="card__body">
               <p class="card__meta">4 дні · цілий рік</p>
               <h3 class="card__title">Прага</h3>
@@ -99,6 +108,9 @@
             </div>
           </article>
           <article class="card">
+            <div class="card__photo">
+              <img class="card__img" src="img/carpathians-sunset.jpg" alt="Захід сонця над зеленими пагорбами та горами Карпат" width="760" height="500" loading="lazy" decoding="async">
+            </div>
             <div class="card__body">
               <p class="card__meta">3 дні · цілий рік</p>
               <h3 class="card__title">Карпати</h3>
@@ -116,24 +128,31 @@
 
     <section class="why">
       <div class="container why__inner">
+        <div class="why__photo">
+          <img class="why__img" src="img/why-us-couple.jpg" alt="Пара сидить на скелі й дивиться на захід сонця над каньйоном" width="1120" height="1280" loading="lazy" decoding="async">
+        </div>
         <div class="why__content">
           <p class="label">Чому ми</p>
           <h2 class="why__title">Подорож, у якій думаєте лише одне про одного</h2>
           <p class="why__text">Ми — невелика команда зі Львова, яка займається тільки романтичними поїздками. Тому знаємо, де найкраща тераса для вечері і як влаштувати сюрприз так, щоб він справді вдався.</p>
           <ul class="features">
             <li class="feature">
+              <span class="feature__icon"><img src="img/icons/compass.svg" alt="" width="24" height="24"></span>
               <h3 class="feature__title">Власні маршрути</h3>
               <p class="feature__text">Кожен готель і ресторан перевіряємо особисто.</p>
             </li>
             <li class="feature">
+              <span class="feature__icon"><img src="img/icons/headphones.svg" alt="" width="24" height="24"></span>
               <h3 class="feature__title">Супровід 24/7</h3>
               <p class="feature__text">На зв’язку в Telegram протягом усієї поїздки.</p>
             </li>
             <li class="feature">
+              <span class="feature__icon"><img src="img/icons/gift.svg" alt="" width="24" height="24"></span>
               <h3 class="feature__title">Сюрпризи під ключ</h3>
               <p class="feature__text">Квіти, торт, музиканти чи освідчення — організуємо.</p>
             </li>
             <li class="feature">
+              <span class="feature__icon"><img src="img/icons/wallet.svg" alt="" width="24" height="24"></span>
               <h3 class="feature__title">Оплата частинами</h3>
               <p class="feature__text">30% при бронюванні, решта — за два тижні до виїзду.</p>
             </li>
@@ -143,6 +162,11 @@
     </section>
 
     <section class="moments">
+      <video class="moments__video"
+             src="video/couple-sunset-loop.mp4"
+             poster="img/video-poster.jpg"
+             autoplay muted loop playsinline
+             aria-hidden="true"></video>
       <div class="container moments__inner">
         <h2 class="moments__title">Моменти, заради яких варто їхати</h2>
         <p class="moments__text">Світанок у горах, перший тост у Парижі, тиша на венеційському каналі. Ми будуємо подорож навколо таких хвилин, а все інше беремо на себе.</p>
@@ -317,15 +341,19 @@
           <p class="contacts__text">Залиште заявку — зателефонуємо протягом години й запропонуємо 2–3 варіанти. Консультація безкоштовна.</p>
           <ul class="contacts__list">
             <li>
+              <img src="img/icons/map-pin.svg" alt="" width="24" height="24">
               вул. Січових Стрільців, 12, Львів
             </li>
             <li>
+              <img src="img/icons/phone.svg" alt="" width="24" height="24">
               <a href="tel:+380689256220">+38&nbsp;068&nbsp;925&nbsp;62&nbsp;20</a>
             </li>
             <li>
+              <img src="img/icons/telegram.svg" alt="" width="24" height="24">
               <a href="https://t.me/">Telegram: @dvoie_tour</a>
             </li>
             <li>
+              <img src="img/icons/clock.svg" alt="" width="24" height="24">
               Пн–Сб 10:00–19:00
             </li>
           </ul>
@@ -360,8 +388,8 @@
       <div class="footer__col">
         <h2 class="footer__title">Ми в соцмережах</h2>
         <ul class="footer__social">
-          <li><a href="https://instagram.com/">Instagram</a></li>
-          <li><a href="https://t.me/">Telegram</a></li>
+          <li><a href="https://instagram.com/" aria-label="Instagram"><img src="img/icons/instagram.svg" alt="" width="24" height="24"></a></li>
+          <li><a href="https://t.me/" aria-label="Telegram"><img src="img/icons/send.svg" alt="" width="24" height="24"></a></li>
         </ul>
       </div>
     </div>
