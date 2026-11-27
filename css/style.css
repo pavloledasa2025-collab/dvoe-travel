@@ -34,6 +34,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   --sp-6: 64px;
   --section: 112px;
   --r-md: 16px;
+  /* радіуси й тіні для компонентів */
+  --r-sm: 8px;
+  --r-pill: 999px;
+  --shadow: 0 2px 8px rgba(59, 38, 33, .06),
+            0 16px 40px rgba(59, 38, 33, .12);
 }
 
 /* ---------- 3. Обмежувач ширини ---------- */
@@ -90,6 +95,12 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 .btn--primary:hover { background: var(--rose-dark); }
 .btn--outline { border-color: var(--cream); color: var(--cream); }
 .btn--outline:hover { background: var(--cream); color: var(--espresso); }
+.btn--ghost { border-color: var(--rose); color: var(--rose); }
+.btn--ghost:hover { background: var(--rose); color: var(--cream); }
+/* Спільні стани для всіх варіантів */
+.btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.btn--outline:focus-visible { outline-color: var(--cream); }
+.btn:active { transform: translateY(0); }
 
 /* ---------- 6. Шапка ---------- */
 .header {
@@ -113,6 +124,8 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   font-weight: 600;
 }
 .menu__link:hover { color: var(--rose); }
+.menu__link:focus-visible,
+.logo:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; border-radius: 4px; }
 
 /* Прапорець ховаємо візуально, але не з обходу клавіатурою */
 .nav-toggle {
@@ -191,6 +204,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   border: 1px solid var(--cream-dark);
   border-radius: var(--r-md);
 }
+.card:hover { box-shadow: var(--shadow); border-color: var(--rose); }
 .card__photo { overflow: hidden; }            /* обрізає збільшене фото */
 .card__img {
   width: 100%;
@@ -306,11 +320,14 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   border: 2px solid var(--white);
   border-radius: var(--r-md);
 }
+.plan:hover { background: var(--cream-dark); border-color: var(--rose); }   /* фон змінюється */
 .plan--popular {
   background: var(--espresso);
   border-color: var(--rose);
   color: var(--cream);
 }
+.plan--popular { box-shadow: var(--shadow); }
+.plan--popular:hover { background: #4A3029; }
 .plan__badge {
   align-self: flex-start;
   padding: var(--sp-1) var(--sp-2);
@@ -470,6 +487,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 }
 .faq__item[open] .faq__question::after { transform: rotate(-135deg); }
 .faq__question:hover { color: var(--rose); }
+.faq__question:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
 .faq__answer { margin: 0; padding-bottom: var(--sp-3); font-size: 16px; opacity: .85; }
 
 /* ---------- 17. Контакти ---------- */
@@ -528,6 +546,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 .form__option input { width: 20px; height: 20px; accent-color: var(--rose); }
 .form__agree { margin-bottom: var(--sp-3); font-size: 14px; }
 .form__submit { width: 100%; }
+.form__submit:focus-visible { outline-color: var(--espresso); }
 
 /* ---------- 18. Підвал ---------- */
 .footer {
@@ -562,6 +581,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   border-radius: 50%;
 }
 .footer__social a:hover { background: rgba(244, 234, 223, .12); }
+.footer__social a:focus-visible { outline: 3px solid var(--cream); }
 .footer__copy {
   margin-top: var(--sp-5);
   padding-top: var(--sp-3);
