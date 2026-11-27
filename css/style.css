@@ -363,6 +363,41 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 
 /* ---------- 14. Розклад ---------- */
 .schedule { padding: var(--section) 0; }
+.table-wrap {                                 /* гортання всередині, а не всієї сторінки */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--white);
+  border-radius: var(--r-md);
+}
+.schedule-table {
+  width: 100%;
+  min-width: 640px;                           /* нижче вмикається гортання */
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.schedule-table caption {
+  caption-side: bottom;
+  padding: var(--sp-2) var(--sp-3);
+  font-size: 14px;
+  text-align: left;
+}
+.schedule-table th,
+.schedule-table td {
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  border-bottom: 1px solid var(--cream);
+}
+.schedule-table thead th {
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.schedule-table tbody th { font-weight: 600; }
+.schedule-table tbody tr:nth-child(even) { background: #FBF7F2; }
+.schedule-table td:last-child { font-weight: 700; color: var(--rose); white-space: nowrap; }
 
 /* ---------- 15. Відгуки ---------- */
 .reviews { padding: var(--section) 0; background: var(--white); }
@@ -454,6 +489,45 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
 }
 .contacts__list li { display: flex; align-items: center; gap: var(--sp-2); }
 .contacts__list a:hover { color: var(--rose); }
+
+/* ---------- Форма заявки ---------- */
+.form {
+  flex: 1 1 480px;
+  max-width: 560px;
+  padding: 40px;
+  background: var(--cream);
+  color: var(--espresso);
+  border-radius: var(--r-md);
+}
+.form__title { margin-bottom: var(--sp-3); font-size: 28px; }
+.form__trap { position: absolute; left: -9999px; }
+.form__group { border: 0; padding: 0; margin: 0 0 var(--sp-3); }
+.form__legend { padding: 0; margin-bottom: var(--sp-2); font-size: 16px; font-weight: 700; }
+.form__label { display: block; margin-bottom: var(--sp-1); font-size: 14px; font-weight: 600; }
+.form__field {
+  display: block;
+  width: 100%;
+  min-height: 48px;                           /* зручно пальцем */
+  padding: var(--sp-1) var(--sp-2);
+  margin-bottom: var(--sp-2);
+  font: inherit;                              /* поля не успадковують шрифт самі */
+  color: var(--espresso);
+  background: var(--white);
+  border: 1px solid rgba(59, 38, 33, .4);
+  border-radius: 8px;
+}
+.form__field--area { resize: vertical; }
+.form__field:focus {                          /* фокус замінено, а не прибрано */
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(196, 86, 110, .25);
+}
+.form__field:user-invalid { border-color: #C0392B; }
+.form__options { display: flex; gap: var(--sp-3); }
+.form__option { display: flex; align-items: center; gap: var(--sp-1); min-height: 44px; font-size: 16px; cursor: pointer; }
+.form__option input { width: 20px; height: 20px; accent-color: var(--rose); }
+.form__agree { margin-bottom: var(--sp-3); font-size: 14px; }
+.form__submit { width: 100%; }
 
 /* ---------- 18. Підвал ---------- */
 .footer {
@@ -602,6 +676,7 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   .faq__inner { gap: var(--sp-3); }
   .contacts__inner { flex-direction: column; gap: var(--sp-5); }
   .contacts__info { flex: 1 1 auto; }
+  .form { flex: 1 1 auto; max-width: none; }
 }
 
 /* ---- Смартфони ---- */
@@ -632,5 +707,8 @@ p  { font-size: 18px; line-height: 1.6; margin: 0 0 var(--sp-2); }
   .review { padding: var(--sp-3); }
   .step__num { font-size: 40px; }
   .faq__question { font-size: 16px; padding: var(--sp-2) 0; }
+  .form { padding: var(--sp-3) 20px; }
+  .form__options { flex-direction: column; gap: 0; }
+  .schedule-table th, .schedule-table td { padding: var(--sp-2); }
   .footer__inner { gap: var(--sp-4); }
 }

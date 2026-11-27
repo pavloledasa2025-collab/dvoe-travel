@@ -263,6 +263,64 @@
           <h2 class="section-head__title">Найближчі виїзди</h2>
           <p class="section-head__text">Групові тури для пар з фіксованими датами. Місць небагато — бронюйте заздалегідь.</p>
         </div>
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <caption>Ціни вказані за двох, актуальні на сезон 2027 року</caption>
+            <thead>
+              <tr>
+                <th scope="col">Дата виїзду</th>
+                <th scope="col">Напрям</th>
+                <th scope="col">Тривалість</th>
+                <th scope="col">Вільних місць</th>
+                <th scope="col">Ціна за двох</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">14.02.2027</th>
+                <td>Париж</td>
+                <td>5 днів</td>
+                <td>3 пари</td>
+                <td>38 900 ₴</td>
+              </tr>
+              <tr>
+                <th scope="row">06.03.2027</th>
+                <td>Венеція</td>
+                <td>4 дні</td>
+                <td>5 пар</td>
+                <td>34 200 ₴</td>
+              </tr>
+              <tr>
+                <th scope="row">20.03.2027</th>
+                <td>Карпати</td>
+                <td>3 дні</td>
+                <td>6 пар</td>
+                <td>14 600 ₴</td>
+              </tr>
+              <tr>
+                <th scope="row">10.04.2027</th>
+                <td>Прага</td>
+                <td>4 дні</td>
+                <td>4 пари</td>
+                <td>26 800 ₴</td>
+              </tr>
+              <tr>
+                <th scope="row">01.05.2027</th>
+                <td>Париж</td>
+                <td>5 днів</td>
+                <td>6 пар</td>
+                <td>39 500 ₴</td>
+              </tr>
+              <tr>
+                <th scope="row">22.05.2027</th>
+                <td>Венеція</td>
+                <td>4 дні</td>
+                <td>2 пари</td>
+                <td>35 400 ₴</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -358,6 +416,63 @@
             </li>
           </ul>
         </div>
+
+        <form class="form" action="https://formspree.io/f/xdvoietour" method="post">
+          <input type="hidden" name="_subject" value="Заявка з сайту «Двоє»">
+          <!-- Пастка для спам-ботів: людина поле не бачить, робот заповнює -->
+          <input class="form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <h3 class="form__title">Заявка на підбір туру</h3>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Ваші контакти</legend>
+            <label class="form__label" for="names">Ваші імена</label>
+            <input class="form__field" type="text" id="names" name="names" placeholder="Олена та Андрій" autocomplete="name" required>
+
+            <label class="form__label" for="phone">Телефон</label>
+            <input class="form__field" type="tel" id="phone" name="phone" placeholder="+380 68 000 00 00" pattern="\+?[0-9 ]{10,16}" autocomplete="tel" required>
+
+            <label class="form__label" for="email">E-mail</label>
+            <input class="form__field" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Ваша подорож</legend>
+            <label class="form__label" for="direction">Напрям</label>
+            <select class="form__field" id="direction" name="direction" required>
+              <option value="">Оберіть напрям</option>
+              <option value="paris">Париж</option>
+              <option value="venice">Венеція</option>
+              <option value="prague">Прага</option>
+              <option value="carpathians">Карпати</option>
+              <option value="other">Порадьте нам</option>
+            </select>
+
+            <label class="form__label" for="date">Бажана дата</label>
+            <input class="form__field" type="date" id="date" name="date">
+
+            <label class="form__label" for="wishes">Побажання</label>
+            <textarea class="form__field form__field--area" id="wishes" name="wishes" rows="4" placeholder="Річниця, сюрприз, бюджет…"></textarea>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Як з вами зв’язатися</legend>
+            <div class="form__options">
+              <label class="form__option">
+                <input type="radio" id="contact-call" name="contact" value="call" checked> Дзвінок
+              </label>
+              <label class="form__option">
+                <input type="radio" id="contact-telegram" name="contact" value="telegram"> Telegram
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="form__option form__agree">
+            <input type="checkbox" id="agree" name="agree" required> Погоджуюсь на обробку персональних даних
+          </label>
+
+          <button class="btn btn--primary form__submit" type="submit">Надіслати заявку</button>
+        </form>
       </div>
     </section>
   </main>
